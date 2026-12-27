@@ -60,7 +60,9 @@ jobs:
       - name: Verify mobile app
         run: pnpm run verify
 
+      # Dependabot PRs can't read Actions secrets, so EXPO_TOKEN is empty and publishing fails.
       - name: Create preview
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         uses: expo/expo-github-action/preview@v8
         with:
           command: eas update --auto --branch ${{ github.event.pull_request.head.ref || github.ref_name }}
